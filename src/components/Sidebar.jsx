@@ -18,8 +18,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   School,
-  Settings2,
-  ShieldCheck,
   Sparkles,
   Users,
 } from 'lucide-react'
@@ -56,7 +54,6 @@ export default function Sidebar({
   open,
   onClose,
   user,
-  localMode,
   collapsed,
   onToggleCollapsed,
 }) {
@@ -73,8 +70,6 @@ export default function Sidebar({
     const activeGroup = navGroups.find(group => group.items.includes(active))
     if (activeGroup) {
       setCollapsedGroups(current => ({ ...current, [activeGroup.title]: false }))
-    } else if (active === 'College' || active === 'Access') {
-      setCollapsedGroups(current => ({ ...current, 'COLLEGE ACCESS': false }))
     }
   }, [active])
 
@@ -129,15 +124,6 @@ export default function Sidebar({
             })}</div></>}
           </section>
         })}
-        {['admin', 'staff'].includes(user?.role) && <section className="nav-group nav-admin-group polished-nav-group access-nav-group">
-          <button className="nav-caption" onClick={() => toggleGroup('COLLEGE ACCESS')} aria-expanded={!collapsedGroups['COLLEGE ACCESS']} title={collapsed ? 'College access' : undefined}>
-            <ShieldCheck className="section-nav-icon" size={13}/><span>{user?.role === 'admin' ? 'COLLEGE SETUP' : 'TEAM ACCESS'}</span><small>{user?.role === 'admin' ? '2' : '1'}</small><ChevronDown size={13}/>
-          </button>
-          {!collapsedGroups['COLLEGE ACCESS'] && <><div className="section-nav-intro"><span>✦</span>{user?.role==='admin'?'College profile and team access':'Invite teachers to your team'}</div><div className="nav-group-items">
-            {user?.role === 'admin'&&<button className={`nav-link polished-nav-link ${active === 'College' ? 'active' : ''}`} onClick={() => goTo('College')} title={collapsed ? 'College profile' : undefined}><Settings2 size={17}/><span>College profile</span><ChevronRight className="nav-service-arrow" size={14} aria-hidden="true"/></button>}
-            <button className={`nav-link polished-nav-link ${active === 'Access' ? 'active' : ''}`} onClick={() => goTo('Access')} title={collapsed ? 'People & access' : undefined}><ShieldCheck size={17}/><span>People & access</span><ChevronRight className="nav-service-arrow" size={14} aria-hidden="true"/></button>
-          </div></>}
-        </section>}
       </div>
 
       <div className="sidebar-bottom">

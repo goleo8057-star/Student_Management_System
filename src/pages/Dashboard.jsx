@@ -19,7 +19,6 @@ import {
   Wallet,
 } from 'lucide-react'
 import { moduleNames } from '../data/modules'
-import { isSeedMode } from '../services/dataService'
 
 const iconMap = {
   Students: GraduationCap,
@@ -267,6 +266,6 @@ export default function Dashboard({
       </section>
     </div>
 
-    <div className="bottom-note"><div className="note-symbol"><Clock3 size={17}/></div><div><b>Your workspace is ready</b><span>{isSeedMode() ? 'Changes made here are saved in this browser.' : 'Changes are saved to the connected database.'}</span></div><span className="local-data-tag">{isSeedMode() ? 'LOCAL STORAGE' : 'DATABASE'}</span></div>
+    <div className="bottom-note"><div className="note-symbol"><Clock3 size={17}/></div><div><b>Your workspace is ready</b><span>Changes made here are saved in this browser.</span></div><span className="local-data-tag">BROWSER STORAGE</span></div>
   </div>
 }
