@@ -442,3 +442,138 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .performance-ring b { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .semester-performance-panel, .student-performance-panel { animation: none; } }
+
+/* Dark landing page with campus photography. */
+.public-page {
+  color: #e8e5ee;
+  background: radial-gradient(ellipse at 85% 5%, #282044 0, transparent 30%), #101015;
+}
+.public-nav { border-color: #ffffff18; }
+.public-page .public-nav {
+  background: rgba(16, 16, 21, .94);
+  backdrop-filter: blur(18px);
+}
+.public-brand { color: #f4f0fa; }
+.public-page .public-nav .public-brand b {
+  color: #d8f387;
+  text-shadow: 0 0 18px #d8f38735;
+}
+.public-brand small { color: #a49bab; }
+.public-brand-mark { background: linear-gradient(145deg, #d3f36d, #a6d95e); color: #172014; box-shadow: 0 8px 24px #b5e46724; }
+.public-nav-anchor { color: #c4bdce; }
+.public-nav-anchor:hover { color: #d9f68c; }
+.public-nav-primary { background: linear-gradient(110deg, #c8ee70, #a3d95e); color: #182013; }
+.public-nav-primary:hover { background: #daf68f; color: #182013; }
+.public-page .btn-light { border-color: #ffffff24; background: #ffffff0b; color: #eee8f4; }
+.public-page .landing-hero {
+  background: radial-gradient(ellipse at 88% 15%, #39304c 0, transparent 36%), linear-gradient(125deg, #15141b, #1b1923 58%, #201b28);
+  border-color: #ffffff16;
+  box-shadow: 0 30px 85px #0006, inset 0 1px #ffffff12;
+}
+.public-page .landing-hero::before { background: radial-gradient(ellipse at 45% 0%, #ffffff09 0, transparent 52%); }
+.landing-photo-drift {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .23;
+  mask-image: linear-gradient(90deg, transparent 10%, #000 45%, #000 100%);
+}
+.landing-photo-drift img {
+  position: absolute;
+  width: clamp(180px, 22vw, 330px);
+  height: clamp(120px, 15vw, 220px);
+  object-fit: cover;
+  border: 1px solid #ffffff55;
+  border-radius: 18px;
+  filter: saturate(.72);
+  animation: campus-photo-float 19s ease-in-out infinite alternate;
+}
+.landing-photo-one { top: 13%; right: 6%; transform: rotate(5deg); }
+.landing-photo-two { right: 26%; bottom: 9%; animation-delay: -7s !important; }
+.landing-photo-three { top: 53%; right: -5%; animation-delay: -13s !important; }
+@keyframes campus-photo-float {
+  0% { translate: 0 0; rotate: -2deg; }
+  50% { translate: -15px 12px; rotate: 1deg; }
+  100% { translate: 8px -13px; rotate: -1deg; }
+}
+.public-page .landing-eyebrow { color: #d8f387; }
+.public-page .landing-copy h1, .public-page .landing-copy h1 em { color: #f7f3fb; }
+.public-page .landing-copy h1 em { background-image: linear-gradient(105deg, #d8f387, #9de4c1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.public-page .landing-copy > p { color: #c2bacb; }
+.public-page .landing-trust { color: #b9b1c3; }
+.public-page .landing-secondary-link { color: #d7eaa0; }
+.public-page .landing-orbit { border-color: #d6f38a2b; }
+.public-page .landing-orbit-b { border-color: #d6f38a1a; }
+.public-page .landing-campus-card { border-color: #ffffff20; background: #24212d; box-shadow: 0 30px 75px #0008; }
+.public-page .landing-card-icon { background: #303a2a; color: #c6eb79; }
+.public-page .landing-card-status, .public-page .landing-card-heading small { color: #a69ead; }
+.public-page .landing-card-title { color: #f0edf4; }
+.public-page .landing-preview-tile { background: #302d38; color: #eee9f3; }
+.public-page .landing-preview-tile small { color: #aaa2b2; }
+.public-page .landing-card-footer { border-color: #ffffff18; color: #aaa2b2; }
+.public-page .landing-float { border-color: #ffffff1c; background: #292631; color: #e9e4ef; box-shadow: 0 18px 40px #0006; }
+.public-page .landing-float > span { background: #37402c; color: #d4ef8a; }
+.landing-campus-spaces {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 72px 0 82px;
+}
+.campus-spaces-heading { max-width: 650px; margin-bottom: 28px; }
+.campus-spaces-heading h2 { margin: 12px 0 9px; color: #f2eef7; font: 800 clamp(28px, 3.5vw, 42px)/1.12 'Plus Jakarta Sans', sans-serif; letter-spacing: -1.5px; }
+.campus-spaces-heading p { max-width: 540px; margin: 0; color: #aaa3b3; font-size: 14px; line-height: 1.75; }
+.campus-spaces-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+.campus-space-card { position: relative; min-height: 260px; overflow: hidden; border: 1px solid #ffffff20; border-radius: 17px; background: #24212b; isolation: isolate; }
+.campus-space-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.campus-space-card:hover img { transform: scale(1.045); }
+.campus-space-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #08070b00 25%, #0b0a10dc 100%); }
+.campus-space-caption { position: absolute; right: 19px; bottom: 18px; left: 19px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; color: #d8f387; }
+.campus-space-caption h3 { margin: 0 0 5px; color: #fff; font: 750 18px 'Plus Jakarta Sans', sans-serif; }
+.campus-space-caption p { margin: 0; color: #ded9e4; font-size: 11px; line-height: 1.5; }
+.landing-access-flow { border-color: #ffffff18; background: #15141a; }
+.public-page .landing-access-heading h2, .public-page .landing-section-heading h2 { color: #f1edf6; }
+.public-page .landing-access-heading > p, .public-page .landing-section-heading > p { color: #aaa3b3; }
+.public-page .access-step-card, .public-page .landing-feature-card { border-color: #ffffff18; background: linear-gradient(150deg, #24212c, #1c1a23); box-shadow: 0 10px 28px #0003; }
+.public-page .access-step-card h3, .public-page .landing-feature-card h3 { color: #f2edf7; }
+.public-page .access-step-card p, .public-page .landing-feature-card p { color: #b6afbf; }
+.public-page .access-step-card > small { color: #c4bacd; }
+.public-page .access-step-number, .public-page .landing-feature-number { color: #a9bd82; }
+.public-page .access-step-output, .public-page .landing-feature-arrow { color: #d3ef86; }
+.public-page .landing-access-note { border-color: #ffffff18; background: #211f28; color: #c4bdce; }
+.public-page .landing-access-note button { color: #d9f38c; }
+.public-page .landing-features { border-color: #ffffff18; }
+.public-page .landing-outro { border-color: #ffffff20; background: radial-gradient(ellipse at 90% 4%, #54633a, transparent 42%), linear-gradient(112deg, #25212d, #302a3b 70%, #282332); box-shadow: 0 24px 60px #0005; }
+.public-page .landing-outro h2 { color: #f6f2fa; }
+.public-page .landing-outro p, .public-page .landing-outro > div > span { color: #c8c0d1; }
+.public-page .landing-outro-button { background: #d4f087; color: #1a2114; }
+.public-footer { border-color: #ffffff18; color: #948c9d; }
+.public-footer-brand { color: #d9f18b; }
+/* Keep the hero's right half visually filled with clear campus photography. */
+.landing-photo-drift {
+  inset: 18px 10px 18px 45%;
+  z-index: 1;
+  opacity: .62;
+  mask-image: linear-gradient(90deg, #000 0%, #000 78%, transparent 100%);
+}
+.landing-photo-drift img {
+  width: clamp(230px, 29vw, 420px);
+  height: clamp(165px, 21vw, 300px);
+  border-color: #ffffff66;
+  box-shadow: 0 18px 54px #0008;
+}
+.landing-photo-one { top: 9%; right: 4%; }
+.landing-photo-two { right: 29%; bottom: 6%; }
+.landing-photo-three { top: 49%; right: -2%; }
+.landing-copy, .landing-visual { z-index: 2; }
+@media (max-width: 760px) {
+  .campus-spaces-grid { grid-template-columns: 1fr; }
+  .campus-space-card { min-height: 230px; }
+  .landing-campus-spaces { padding: 52px 20px 60px; }
+  .landing-photo-drift { opacity: .13; }
+  .landing-photo-drift img { width: 190px; height: 130px; }
+  .landing-photo-drift { inset: 10% 0 5% 32%; opacity: .28; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-photo-drift img { animation: none; }
+}

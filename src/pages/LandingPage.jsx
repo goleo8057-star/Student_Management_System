@@ -1,156 +1,133 @@
+import { useEffect, useState } from 'react'
 import {
-  ArrowRight,
-  BookOpenCheck,
-  Building2,
-  CalendarCheck,
-  GraduationCap,
-  LogOut,
-  ShieldCheck,
-  Sparkles,
-  UsersRound,
+  ArrowDownRight, ArrowRight, ArrowUpRight, BookOpenCheck, Building2,
+  CalendarCheck, Check, ChevronRight, Clapperboard, GraduationCap,
+  LayoutDashboard, LibraryBig, Menu, ShieldCheck, UsersRound, X,
 } from 'lucide-react'
 
-const features = [
-  {
-    icon: GraduationCap,
-    title: 'Student records',
-    description: 'Find the details your team needs without digging through scattered files.',
-    accent: 'mint',
-  },
-  {
-    icon: BookOpenCheck,
-    title: 'Academic planning',
-    description: 'Keep courses, subjects, assignments, and results in one clear view.',
-    accent: 'lime',
-  },
-  {
-    icon: CalendarCheck,
-    title: 'Everyday operations',
-    description: 'Make attendance and routine campus tasks easier to stay on top of.',
-    accent: 'peach',
-  },
-  {
-    icon: Building2,
-    title: 'Campus services',
-    description: 'Bring fees, library, hostel, and student services into the same flow.',
-    accent: 'sky',
-  },
+const capabilities = [
+  { icon: GraduationCap, title: 'Student management', description: 'Keep student profiles, enrolments, and essential records easy to find.', tone: 'lime' },
+  { icon: UsersRound, title: 'Faculty management', description: 'Bring faculty details and teaching responsibilities into one view.', tone: 'blue' },
+  { icon: Building2, title: 'Departments', description: 'Connect departments, people, and the work happening across campus.', tone: 'sand' },
+  { icon: BookOpenCheck, title: 'Courses & subjects', description: 'Organise courses, subjects, classrooms, and academic assignments.', tone: 'lime' },
+  { icon: CalendarCheck, title: 'Academic records', description: 'Manage attendance, examinations, results, and student progress.', tone: 'blue' },
+  { icon: LibraryBig, title: 'Campus services', description: 'Keep fees, library, hostel, and everyday student services together.', tone: 'sand' },
 ]
 
-export default function LandingPage({ authenticated, onLogin, onDashboard, onLogout }) {
-  const continueAction = authenticated ? onDashboard : onLogin
+const campusScenes = [
+  { title: 'Spaces for possibility', label: 'CAMPUS', image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=82', alt: 'University building framed by campus greenery' },
+  { title: 'A community in motion', label: 'CAMPUS LIFE', image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=82', alt: 'Students sharing time on a university campus' },
+  { title: 'Room to go deeper', label: 'LEARNING', image: 'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=82', alt: 'University library reading and study space' },
+]
 
-  return <main className="public-page">
-    <header className="public-nav">
-      <a className="public-brand" href="/" onClick={event => event.preventDefault()} aria-label="CampusFlow home">
-        <span className="public-brand-mark">C</span>
-        <span><b>CampusFlow</b><small>STUDENT MANAGEMENT</small></span>
-      </a>
-      <nav className="public-nav-actions" aria-label="Main navigation">
-        <a className="public-nav-anchor" href="#features">Explore platform</a>
-        <a className="public-nav-anchor" href="#access-model">Access model</a>
-        {authenticated ? <>
-          <button className="btn btn-light public-nav-link" onClick={onLogout}>
-            <LogOut size={16}/> Sign out
-          </button>
-          <button className="btn btn-primary public-nav-primary" onClick={onDashboard}>
-            Open workspace <ArrowRight size={16}/>
-          </button>
-        </> : <button className="btn btn-primary public-nav-primary" onClick={onLogin}>
-          Sign in <ArrowRight size={16}/>
-        </button>}
-      </nav>
+function Brand({ footer = false }) {
+  return <a className={`cf-brand ${footer ? 'cf-brand-footer' : ''}`} href="#top" aria-label="CampusFlow home">
+    <span className="cf-brand-mark"><span/></span>
+    <span><b>CampusFlow</b><small>STUDENT MANAGEMENT</small></span>
+  </a>
+}
+
+function WorkspacePreview() {
+  return <div className="cf-product-window" aria-label="CampusFlow dashboard preview">
+    <div className="cf-window-top"><div className="cf-window-dots"><i/><i/><i/></div><span>CampusFlow <b>/</b> Sample workspace preview</span><span className="cf-window-avatar">AS</span></div>
+    <div className="cf-window-content">
+      <aside className="cf-window-sidebar"><span className="cf-window-logo">C</span><i className="active"><LayoutDashboard size={15}/></i><i><UsersRound size={15}/></i><i><BookOpenCheck size={15}/></i><i><CalendarCheck size={15}/></i></aside>
+      <div className="cf-window-main"><div className="cf-window-heading"><div><small>SAMPLE CAMPUS RECORDS</small><b>Good morning, Admin</b></div><span>Overview <ChevronRight size={13}/></span></div>
+        <div className="cf-window-stats"><article><small>Student records</small><b>3</b><span>Sample records</span></article><article><small>Faculty members</small><b>2</b><span>Sample records</span></article><article><small>Attendance</small><b>100%</b><span>1 recorded entry</span></article></div>
+        <div className="cf-window-lower"><article className="cf-window-chart"><div><b>Campus overview</b><small>Student activity</small></div><div className="cf-chart-bars">{[38, 52, 44, 68, 58, 82, 64, 92, 73, 100, 78, 88].map((height, i) => <i key={i} style={{ height: `${height}%` }}/>)}</div><div className="cf-chart-months"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dec</span></div></article>
+          <article className="cf-window-activity"><b>Campus records</b><span><i/>Student profiles<small>Sample data</small></span><span><i/>Attendance entries<small>Sample data</small></span><span><i/>Course catalogue<small>Sample data</small></span></article></div>
+      </div>
+    </div>
+  </div>
+}
+
+export default function LandingPage({ authenticated, onLogin, onDashboard, onLogout, onMovies }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const openWorkspace = authenticated ? onDashboard : onLogin
+  useEffect(() => {
+    const items = document.querySelectorAll('.cf-reveal')
+    if (!('IntersectionObserver' in window)) { items.forEach(item => item.classList.add('is-visible')); return }
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target) }
+    }), { threshold: .12, rootMargin: '0px 0px -32px 0px' })
+    items.forEach(item => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
+
+  function closeMenu() { setMenuOpen(false) }
+
+  return <main className="campusflow-page" id="top">
+    <header className="cf-nav">
+      <div className="cf-nav-inner"><Brand/>
+        <button className="cf-menu-toggle" onClick={() => setMenuOpen(value => !value)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>{menuOpen ? <X size={21}/> : <Menu size={21}/>}</button>
+        <nav className={menuOpen ? 'is-open' : ''} aria-label="Main navigation">
+          <a href="#showcase" onClick={closeMenu}>Explore platform</a><a href="#features" onClick={closeMenu}>Features</a><a href="#about" onClick={closeMenu}>About</a>
+          {authenticated && <button className="cf-nav-signout" onClick={() => { closeMenu(); onLogout() }}>Sign out</button>}
+          {!authenticated && <button className="cf-nav-signin" onClick={() => { closeMenu(); onLogin() }}>Sign in</button>}
+          <button className="cf-button cf-button-lime cf-nav-cta" onClick={() => { closeMenu(); openWorkspace() }}>{authenticated ? 'Open workspace' : 'Open workspace'} <ArrowUpRight size={16}/></button>
+        </nav>
+      </div>
     </header>
 
-    <section className="landing-hero">
-      <div className="landing-copy">
-        <span className="landing-eyebrow"><Sparkles size={16}/> A calmer way to run campus</span>
-        <h1>Bring your campus into <em>one clear view.</em></h1>
-        <p>Student records, academic work, and campus services—together in a workspace that helps your team spend less time searching and more time supporting students.</p>
-        <div className="landing-actions">
-          <button className="btn btn-primary landing-cta" onClick={continueAction}>
-            {authenticated ? 'Open your workspace' : 'Get started'} <ArrowRight size={17}/>
-          </button>
-          <a className="landing-secondary-link" href="#features">See what you can manage</a>
+    <section className="cf-hero" id="platform">
+      <div className="cf-hero-inner">
+        <div className="cf-hero-copy"><span className="cf-eyebrow"><i/> A calmer way to run campus</span>
+          <h1>Bring your campus into <em>one clear view.</em></h1>
+          <p>Student records, academic work, and campus services—together in a workspace that helps your institution stay organised, connected, and in sync.</p>
+          <div className="cf-hero-actions"><a className="cf-button cf-button-outline" href="#features">Explore platform <ArrowDownRight size={16}/></a><button className="cf-button cf-button-lime" onClick={openWorkspace}>Open workspace <ArrowUpRight size={16}/></button></div>
+          <div className="cf-trust-line"><ShieldCheck size={16}/><span>Organised for teams. Designed around students.</span></div>
         </div>
-        <div className="landing-trust"><ShieldCheck size={18}/> Organized for teams. Designed around students.</div>
-      </div>
-
-      <div className="landing-visual" aria-label="Illustration of the CampusFlow workspace">
-        <div className="landing-orbit landing-orbit-a"/>
-        <div className="landing-orbit landing-orbit-b"/>
-        <div className="landing-campus-card">
-          <div className="landing-card-top">
-            <span className="landing-card-icon"><GraduationCap size={21}/></span>
-            <span className="landing-card-status"><i/> CAMPUS AT A GLANCE</span>
-          </div>
-          <div className="landing-card-heading">
-            <div><small>YOUR CAMPUS, CONNECTED</small><b className="landing-card-title">A little more in sync.</b></div>
-            <span className="landing-card-menu" aria-hidden="true">···</span>
-          </div>
-          <div className="landing-preview-grid">
-            <div className="landing-preview-tile landing-preview-students">
-              <span><UsersRound size={17}/></span><b>Students</b><small>Records in one place</small>
-            </div>
-            <div className="landing-preview-tile landing-preview-academics">
-              <span><BookOpenCheck size={17}/></span><b>Academics</b><small>Courses to results</small>
-            </div>
-            <div className="landing-preview-tile landing-preview-services">
-              <span><Building2 size={17}/></span><b>Campus services</b><small>Everyday essentials</small>
-            </div>
-          </div>
-          <div className="landing-card-footer"><span><i/> One workspace</span><span>Made for campus teams</span></div>
+        <div className="cf-hero-visual">
+          <div className="cf-hero-photo"><img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1500&q=88" alt="University building on a leafy campus" onError={event => { event.currentTarget.style.display = 'none' }}/><span className="cf-photo-label"><Building2 size={14}/> A connected campus starts here</span></div>
+          <div className="cf-hero-product"><WorkspacePreview/></div>
+          <div className="cf-hero-float cf-hero-float-students"><span><UsersRound size={17}/></span><div><b>Student records</b><small>Profiles in one place</small></div></div>
+          <div className="cf-hero-float cf-hero-float-term"><span><Check size={15}/></span><div><b>Everything in sync</b><small>One campus workspace</small></div></div>
         </div>
-        <div className="landing-float landing-float-top"><span><BookOpenCheck size={18}/></span><b>Academics, all together</b></div>
-        <div className="landing-float landing-float-bottom"><span><ShieldCheck size={18}/></span><b>Clear by design</b><i/></div>
       </div>
+      <div className="cf-hero-bottom"><span>ONE CONNECTED WORKSPACE</span><span>BUILT FOR THE PEOPLE BEHIND EVERY RECORD</span><span>01 — 04</span></div>
     </section>
 
-    <section className="landing-access-flow" id="access-model">
-      <div className="landing-access-heading"><span className="landing-eyebrow"><ShieldCheck size={15}/> ACCESS THAT FOLLOWS YOUR CAMPUS</span><h2>One college. A clear path to every team.</h2><p>Access starts with the college administrator and is delegated to the people who lead each part of campus life.</p></div>
-      <div className="landing-access-steps">
-        <article className="access-step-card access-step-admin"><span className="access-step-number">01</span><span className="access-step-icon"><Building2 size={22}/></span><small>COLLEGE ADMINISTRATOR</small><h3>Set up the college</h3><p>The college administrator signs in, completes the college profile, and invites staff and students.</p><span className="access-step-output">Invites staff + students <ArrowRight size={14}/></span></article>
-        <div className="access-step-connector"><ArrowRight size={19}/></div>
-        <article className="access-step-card access-step-staff"><span className="access-step-number">02</span><span className="access-step-icon"><UsersRound size={22}/></span><small>CAMPUS STAFF</small><h3>Build the teaching team</h3><p>Staff sign in to People & access and send private invitations to teachers.</p><span className="access-step-output">Invites teachers <ArrowRight size={14}/></span></article>
-        <div className="access-step-connector"><ArrowRight size={19}/></div>
-        <article className="access-step-card access-step-teacher"><span className="access-step-number">03</span><span className="access-step-icon"><GraduationCap size={22}/></span><small>TEACHERS</small><h3>Join their workspace</h3><p>Teachers accept their invitation and open the academic tools assigned to their role.</p><span className="access-step-output">Role-based workspace <ShieldCheck size={14}/></span></article>
-      </div>
-      <div className="landing-access-note"><ShieldCheck size={17}/><span>Each invitation is private, expires after 72 hours, and can be used once. Access is checked by the server.</span><button onClick={continueAction}>{authenticated?'Open workspace':'Sign in to begin'} <ArrowRight size={15}/></button></div>
+    <section className="cf-campus-strip" aria-label="Campus spaces and learning environments">
+      {campusScenes.map(scene => <article className="cf-campus-scene" key={scene.label}>
+        <img src={scene.image} alt={scene.alt} loading="lazy" onError={event => { event.currentTarget.style.display = 'none' }}/>
+        <div><span>{scene.label}</span><b>{scene.title}</b></div>
+      </article>)}
     </section>
 
-    <section className="landing-features" id="features">
-      <div className="landing-section-heading">
-        <span className="landing-eyebrow">LESS ADMIN. MORE MOMENTUM.</span>
-        <h2>One platform for the work that keeps campus moving.</h2>
-        <p>Go from scattered tasks to a connected day—without losing sight of the people behind every record.</p>
-      </div>
-      <div className="landing-feature-grid">
-        {features.map(({ icon: Icon, title, description, accent }, index) => <article className="landing-feature-card" key={title}>
-          <span className={`landing-feature-icon ${accent}`}><Icon size={21}/></span>
-          <span className="landing-feature-number">0{index + 1}</span>
-          <h3>{title}</h3>
-          <p>{description}</p>
-          <span className="landing-feature-arrow" aria-hidden="true"><ArrowRight size={17}/></span>
-        </article>)}
-      </div>
+    <section className="cf-intro cf-section cf-reveal">
+      <div><span className="cf-eyebrow">A BETTER VIEW OF CAMPUS</span><h2>Everything your campus needs.<br/><em>One connected workspace.</em></h2></div>
+      <p>From the first student record to the end of term, keep the information your team needs in one clear place.</p>
     </section>
 
-    <section className="landing-outro">
-      <div className="landing-outro-mark"><Sparkles size={22}/></div>
-      <div>
-        <span>YOUR NEXT BETTER CAMPUS DAY</span>
-        <h2>Make room for the work that matters.</h2>
-        <p>Start with one shared workspace for your campus team.</p>
-      </div>
-      <button className="btn landing-outro-button" onClick={continueAction}>
-        {authenticated ? 'Go to workspace' : 'Sign in to continue'} <ArrowRight size={17}/>
-      </button>
+    <section className="cf-features cf-section" id="features">
+      <div className="cf-section-heading cf-reveal"><div><span className="cf-eyebrow">THE PLATFORM</span><h2>Less searching.<br/>More forward motion.</h2></div><a href="#showcase">See the workspace <ArrowRight size={16}/></a></div>
+      <div className="cf-feature-grid">{capabilities.map(({ icon: Icon, title, description, tone }, index) => <article className={`cf-feature-card cf-feature-${tone} cf-reveal`} key={title} style={{ '--reveal-delay': `${index * 55}ms` }}>
+        <span className="cf-feature-index">0{index + 1}</span><span className="cf-feature-icon"><Icon size={21}/></span><h3>{title}</h3><p>{description}</p><span className="cf-feature-arrow"><ArrowUpRight size={17}/></span>
+      </article>)}</div>
     </section>
 
-    <footer className="public-footer">
-      <a className="public-footer-brand" href="/" onClick={event => event.preventDefault()}>CampusFlow</a>
-      <span>© 2026 CampusFlow · Student Management System</span>
-      <span>Thoughtful tools for connected campuses</span>
+    <section className="cf-showcase cf-section cf-reveal" id="showcase">
+      <div className="cf-showcase-copy"><span className="cf-eyebrow">A CLEARER WORKDAY</span><h2>Your campus,<br/><em>in context.</em></h2><p>Move from the daily overview into student, faculty, and academic records without losing the bigger picture.</p>
+        <ul><li><Check size={15}/> Student directory and profiles</li><li><Check size={15}/> Courses, subjects, and results</li><li><Check size={15}/> Attendance and campus services</li></ul>
+        <button className="cf-text-link" onClick={openWorkspace}>Explore the workspace <ArrowRight size={16}/></button>
+      </div>
+      <div className="cf-showcase-screen"><WorkspacePreview/><div className="cf-showcase-caption"><span><i/> CAMPUSFLOW DASHBOARD</span><span>Workspace preview</span></div></div>
+    </section>
+
+    <section className="cf-about cf-section" id="about">
+      <div className="cf-about-heading cf-reveal"><span className="cf-eyebrow">WHY CAMPUSFLOW</span><h2>Less scattered information.<br/><em>More organised campus management.</em></h2><p>Give campus teams a shared place to keep the everyday details moving.</p></div>
+      <div className="cf-benefit-list">{[
+        ['01', 'Centralised student records', 'Find core student information in a consistent, organised workspace.'],
+        ['02', 'Simplified administration', 'Bring repeat campus tasks into a clearer daily rhythm.'],
+        ['03', 'Connected academic information', 'Keep courses, attendance, assignments, and results close at hand.'],
+        ['04', 'Consistent access to records', 'Role-aware workspaces help teams focus on the information they manage.'],
+      ].map(([number, title, description], index) => <article className="cf-benefit cf-reveal" key={number} style={{ '--reveal-delay': `${index * 65}ms` }}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div><ArrowUpRight size={17}/></article>)}</div>
+    </section>
+
+    <section className="cf-final-cta cf-section cf-reveal"><div className="cf-final-orb"/><div><span className="cf-eyebrow">YOUR NEXT BETTER CAMPUS DAY</span><h2>Bring everything together.</h2><p>Make campus administration simpler with CampusFlow.</p></div><button className="cf-button cf-button-lime" onClick={openWorkspace}>Open your workspace <ArrowUpRight size={17}/></button></section>
+
+    <footer className="cf-footer"><div className="cf-footer-main"><div className="cf-footer-brand-block"><Brand footer/><p>A clearer way to organise student, academic, and campus information.</p></div><div className="cf-footer-column"><b>Platform</b><a href="#platform">Explore platform</a><a href="#features">Features</a><a href="#showcase">Workspace preview</a></div><div className="cf-footer-column"><b>CampusFlow</b><a href="#about">About the platform</a><button onClick={onMovies}><Clapperboard size={14}/> Movie discovery</button><button onClick={authenticated ? onDashboard : onLogin}>{authenticated ? 'Open workspace' : 'Sign in'}</button></div><div className="cf-footer-open"><span>READY WHEN YOU ARE</span><button className="cf-button cf-button-outline" onClick={openWorkspace}>Open workspace <ArrowUpRight size={15}/></button></div></div>
+      <div className="cf-footer-bottom"><span>© 2026 CampusFlow · Student Management System</span><span>Thoughtful tools for connected campuses</span></div>
     </footer>
   </main>
 }

@@ -1,6 +1,6 @@
 # CampusFlow Student Management
 
-CampusFlow is a frontend-only React and Vite application. It does not connect to an API or database. Login is a local preview gate, and all records are stored in the current browser's LocalStorage.
+CampusFlow is a React and Vite application. Its student management workspace is frontend-only: login is a local preview gate, and records are stored in the current browser's LocalStorage. The root page opens the CampusFlow landing page; FRAME movie discovery is available at `/movies`.
 
 ## Run locally
 
@@ -11,7 +11,13 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Enter any valid email and password on the login screen to open the workspace.
+Open the local URL printed by Vite for the CampusFlow landing page. Enter any valid email and password on the login screen to open the workspace. Visit `/movies` for FRAME movie discovery.
+
+## Movie discovery API
+
+FRAME uses TMDB for trending, popular, top-rated, and upcoming movies; movie search, genres, details, credits, videos, and recommendations. Request a TMDB v3 API key and copy `.env.example` to `.env`, then set `VITE_TMDB_API_KEY`. Restart Vite after changing environment variables.
+
+`VITE_` variables are compiled into the public browser bundle. Use a restricted, revocable TMDB key for this browser-only setup; never put an API Read Access Token or another private credential here. For production deployments, configure the same variable in the host's build settings. TMDB requires attribution; the movie page includes it and is not endorsed or certified by TMDB.
 
 ## Build and deploy
 

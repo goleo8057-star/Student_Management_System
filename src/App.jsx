@@ -6,6 +6,7 @@ import ModulePage from './pages/ModulePage'
 import NotFoundPage from './pages/NotFoundPage'
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
+import MovieDiscovery from './pages/MovieDiscovery'
 import { modules } from './data/modules'
 import { getRoleModules, canManageModule } from './auth/permissions'
 import { createRecord, updateRecord, deleteRecord, resetSeedData } from './services/dataService'
@@ -14,6 +15,8 @@ import { loadStore } from './data/localStore'
 function getRouteName() {
   const path = window.location.pathname.replace(/^\/+|\/+$/g, '')
   if (!path) return 'Landing'
+  if (path.toLowerCase() === 'movies') return 'Movies'
+  if (path.toLowerCase() === 'campusflow') return 'Landing'
   if (path.toLowerCase() === 'login') return 'Login'
   if (path.toLowerCase() === 'dashboard') return 'Dashboard'
   const match = Object.keys(modules).find(name => name !== 'Dashboard' && name.toLowerCase() === decodeURIComponent(path).toLowerCase())
@@ -88,7 +91,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = `${active === 'Landing' ? 'Welcome' : active || 'Page not found'} | CampusFlow`
+    document.title = active === 'Movies' ? 'FRAME | Movie Discovery' : `${active === 'Landing' ? 'CampusFlow' : active || 'Page not found'} | Student Management`
   }, [active])
 
   function notify(message) {
@@ -128,7 +131,7 @@ export default function App() {
     setAuthenticated(false)
     setUser(null)
     setData({})
-    navigateTo('Landing', '/')
+    navigateTo('Landing', '/campusflow')
   }
 
   function toggleSidebarCollapsed() {
@@ -175,12 +178,13 @@ export default function App() {
     weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
   }).format(new Date()), [])
 
-  if (active === 'Landing') return <LandingPage authenticated={authenticated} onLogin={() => navigateTo('Login', '/login')} onDashboard={() => navigate('Dashboard')} onLogout={logout}/>
-  if (active === 'Login') return <LoginPage onLogin={handleLogin} onHome={() => navigateTo('Landing', '/')}/>
+  if (active === 'Landing') return <LandingPage authenticated={authenticated} onLogin={() => navigateTo('Login', '/login')} onDashboard={() => navigate('Dashboard')} onLogout={logout} onMovies={() => navigateTo('Movies', '/movies')}/>
+  if (active === 'Movies') return <MovieDiscovery onCampus={() => navigateTo('Landing', '/campusflow')}/>
+  if (active === 'Login') return <LoginPage onLogin={handleLogin} onHome={() => navigateTo('Landing', '/campusflow')}/>
   if (!active) return <NotFoundPage/>
   if (!authenticated) {
     window.history.replaceState({}, '', '/login')
-    return <LoginPage onLogin={handleLogin} onHome={() => navigateTo('Landing', '/')}/>
+    return <LoginPage onLogin={handleLogin} onHome={() => navigateTo('Landing', '/campusflow')}/>
   }
   if (loading) return <div className="app-loading"><div className="loading-mark">C</div><div className="loading-spinner"/><p>Loading your browser workspace...</p></div>
 
